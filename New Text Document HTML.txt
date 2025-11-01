@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>پروژه ستاره مرکزی</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { font-family: sans-serif; direction: rtl; }
+    #map { height: 600px; width: 100%; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>نقشه حفاری - ستاره مرکزی</h1>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // ایجاد نقشه
+    var map = L.map('map').setView([35.544, 60.492], 12); // مختصات مرکزی
+
+    // لایهٔ پایه
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // نقاط حفاری
+    var drillingPoints = [
+      { name: "P1", lat: 35.550, lon: 60.495 },
+      { name: "A", lat: 35.560, lon: 60.490 },
+      { name: "B", lat: 35.540, lon: 60.500 },
+      { name: "C", lat: 35.544, lon: 60.492 },
+      { name: "E", lat: 35.535, lon: 60.488 },
+      { name: "F", lat: 35.530, lon: 60.485 }
+    ];
+
+    drillingPoints.forEach(function(point) {
+      L.marker([point.lat, point.lon])
+        .addTo(map)
+        .bindPopup("نقطه حفاری: " + point.name);
+    });
+  </script>
+</body>
+</html>
